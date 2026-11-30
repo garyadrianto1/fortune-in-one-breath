@@ -17,6 +17,9 @@ def main() -> None:
         MAX_BYTES = 80
         assert MIN_BYTES <= len(LINE.encode("utf-8")) <= MAX_BYTES, "entry must be 1-80 bytes"
         f.write(LINE)
+    with open(os.path.join(out_dir, "entry.txt"), "rb") as verify:
+        on_disk = verify.read()
+    assert on_disk == LINE.encode("utf-8"), "entry.txt on disk differs from the intended line"
 
 
 if __name__ == "__main__":
