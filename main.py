@@ -8,13 +8,12 @@ import os
 
 LINE = "The algorithm knows what you clicked; only you know what you meant."
 
-assert 1 <= len(LINE.encode("utf-8")) <= 80, "entry must be 1-80 bytes"
-
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        assert 1 <= len(LINE.encode("utf-8")) <= 80, "entry must be 1-80 bytes"
         f.write(LINE)
 
 
